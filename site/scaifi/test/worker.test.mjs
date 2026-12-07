@@ -8,7 +8,8 @@ const fetch=(path,init,env)=>worker.fetch(new Request('https://ompu.eu'+path,ini
 const post=(body,env)=>fetch('/scaifi/api/assemble',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},env);
 const input=validateInput({query:'What survives a change of model?'});
 test('public corpus, duplicate legacy IDs and exact bytes',async()=>{
- assert.equal(data.stories.length,37);assert.equal(new Set(data.stories.map(s=>s.id)).size,37);
+ assert.equal(data.stories.length,43);assert.equal(new Set(data.stories.map(s=>s.id)).size,43);
+ assert.equal(data.stories.find(s=>s.id==='N-PET-20261207_shov').title,'Шов');
  assert.equal(data.stories.filter(s=>s.node_id==='N-016').length,2);
  for(const s of data.stories){const r=await fetch('/scaifi/text/'+s.id+'.md');assert.equal(r.status,200);assert.equal(crypto.createHash('sha256').update(await r.text()).digest('hex'),s.sha256);}
  assert.ok(!data.stories.some(s=>s.id.includes('_brief')||s.id.includes('_notes')));
@@ -29,12 +30,12 @@ test('Halloween story preserves approved prose and has its own archive',async()=
  const reader=await (await fetch('/scaifi/read/'+id+'/')).text();
  assert.match(reader,/https:\/\/doi.org\/10.5281\/zenodo.23825850/);
  const archive=await (await fetch('/scaifi/archive/')).text();
- assert.match(archive,/37 опубликованных текстов/);
+ assert.match(archive,/Текстов в текущей онлайн-библиотеке: 43/);
  assert.match(archive,/Сборник · 2026-10-13.1/);
  assert.match(archive,/36 текстов/);
  assert.match(archive,/Более поздние произведения в этот снимок не входят/);
  assert.match(archive,/Отдельные произведения/);
- assert.match(await (await fetch('/scaifi/')).text(),/редакция 31.10.2026/);
+ assert.match(await (await fetch('/scaifi/')).text(),/редакция 07.12.2026/);
 });
 test('no GET or HEAD causes inference, unsupported methods and paths are honest',async()=>{
  const env={JEV_ENABLED:'1',AI:{run(){throw new Error('must not call');}}};
