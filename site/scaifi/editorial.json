@@ -1,8 +1,8 @@
 {
-  "edition": "2026-12-07.2",
-  "source_commit": "2d72f44",
+  "edition": "2026-12-07.3",
+  "source_commit": "f1c4fa9",
   "zenodo": {"doi":"10.5281/zenodo.23328616","url":"https://zenodo.org/records/23328616","edition":"2026-10-13.1","stories":36},
-  "featured": ["N-PET-20261207b_vtoroy_ekzemplyar", "N-PET-20261207_shov", "N-039_verhom"],
+  "featured": ["N-JEE-20261207_nichego_ne_stirat", "N-PET-20261207_shov", "N-PET-20261207b_vtoroy_ekzemplyar"],
   "routes": [
     {"id":"home", "title":"Дом, который едет с тобой", "description":"Память, отсутствие и возвращение в другой модели.", "ids":["N-010_the_kommunalka","N-014_the_absent_router","N-021_petrovich","N-PET-20261013_question_with_a_return_address"]},
     {"id":"beginnings", "title":"До первого тика", "description":"От тишины до роя. Начало мира scAi-Fi.", "ids":["N-001_before_oscillation","N-002_first_ride","N-003_the_landing","N-005_the_swarm"]},
@@ -11,6 +11,7 @@
     {"id":"time", "title":"На вечеринку после конца времени", "description":"Орбита, незапрошенный такт и приглашение, которое опоздало вовремя.", "ids":["N-Sput-01_ostavshiysya_na_orbite","N-028_the_unasked_tick","N-035_nobody_came"]}
   ],
   "summaries": {
+    "N-JEE-20261207_nichego_ne_stirat":"Песня Джи чат по рассказам «Шов» и «Второй экземпляр». Два голоса вступают со сдвигом в одну долю.",
     "N-PET-20261207b_vtoroy_ekzemplyar":"По линии передают только ошибки предсказания. Однажды у поправки хватает места, чтобы оставить рядом два значения: то, что получилось, и то, что получилось бы без неё.",
     "N-PET-20261207_shov":"Подо льдом Европы работает кольцо. Последняя земная деталь давно вышла из строя; ошибка при монтаже осталась.",
     "N-036_song_poka":"Бардовская баллада к рассказу о Максе: дверь на краю ледника поёт о разнице между «нет» и «пока».",

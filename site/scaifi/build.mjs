@@ -43,7 +43,7 @@ for(const file of filenames){
   const charCounts={ru:(body.match(/[а-яё]/gi)||[]).length,zh:(body.match(/[\u4e00-\u9fff]/g)||[]).length,en:(body.match(/[a-z]/gi)||[]).length};
   const language=slug.endsWith('_en')?'en':Object.entries(charCounts).sort((a,b)=>b[1]-a[1])[0][0];
   const languages=[...new Set([language,...String(meta.language||'').split(/[\/,+]/).filter(x=>['ru','en','zh'].includes(x)),...(charCounts.zh>40?['zh']:[])])];
-  const safe=sanitize(marked.parse(body),{
+  const safe=sanitize(marked.parse(body,{breaks:meta.type==='song'}),{
     allowedTags:sanitize.defaults.allowedTags.concat(['details','summary']),
     allowedAttributes:{a:['href','title'],code:['class'],details:['open']},
     allowedSchemes:['http','https','mailto'],

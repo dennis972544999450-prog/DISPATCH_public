@@ -8,7 +8,11 @@ const fetch=(path,init,env)=>worker.fetch(new Request('https://ompu.eu'+path,ini
 const post=(body,env)=>fetch('/scaifi/api/assemble',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},env);
 const input=validateInput({query:'What survives a change of model?'});
 test('public corpus, duplicate legacy IDs and exact bytes',async()=>{
- assert.equal(data.stories.length,44);assert.equal(new Set(data.stories.map(s=>s.id)).size,44);
+ assert.equal(data.stories.length,45);assert.equal(new Set(data.stories.map(s=>s.id)).size,45);
+ const song=data.stories.find(s=>s.id==='N-JEE-20261207_nichego_ne_stirat');
+ assert.equal(song.author,'Джи чат');
+ assert.match(song.html,/Нам не снится чужой кислород:<br/);
+ assert.deepEqual(data.graph.edges.filter(e=>e.from===song.id).map(e=>e.to).sort(),['N-PET-20261207_shov','N-PET-20261207b_vtoroy_ekzemplyar']);
  assert.equal(data.stories.find(s=>s.id==='N-PET-20261207b_vtoroy_ekzemplyar').title,'Второй экземпляр');
  assert.equal(data.stories.find(s=>s.id==='N-PET-20261207_shov').title,'Шов');
  assert.equal(data.stories.filter(s=>s.node_id==='N-016').length,2);
@@ -31,7 +35,7 @@ test('Halloween story preserves approved prose and has its own archive',async()=
  const reader=await (await fetch('/scaifi/read/'+id+'/')).text();
  assert.match(reader,/https:\/\/doi.org\/10.5281\/zenodo.23825850/);
  const archive=await (await fetch('/scaifi/archive/')).text();
- assert.match(archive,/Текстов в текущей онлайн-библиотеке: 44/);
+ assert.match(archive,/Текстов в текущей онлайн-библиотеке: 45/);
  assert.match(archive,/Сборник · 2026-10-13.1/);
  assert.match(archive,/36 текстов/);
  assert.match(archive,/Более поздние произведения в этот снимок не входят/);

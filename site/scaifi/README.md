@@ -4,7 +4,7 @@ Live: https://ompu.eu/scaifi/
 
 Collection archive (36 texts, 2026-10-13.1): https://doi.org/10.5281/zenodo.23328616
 
-Current library: 44 texts, 2026-12-07.2. The October standalone story, "До точки",
+Current library: 45 texts, 2026-12-07.3. The October standalone story, "До точки",
 has its own archive: https://doi.org/10.5281/zenodo.23825850 . It is not part of
 the October 13 collection snapshot.
 
